@@ -1,52 +1,125 @@
-# AI Document Processing Telegram Bot 🤖📄
+# AI Document Processing Telegram Bot
 
-A powerful Telegram bot built with Python that automates document handling:
-- 🧾 Extracts text from scanned PDFs or images using OCR (Tesseract)
-- 🧠 Identifies document type (invoice, bill, contract, etc.) using GPT
-- 📊 Parses key fields (date, ID, total, etc.) into structured format
-- 📥 Supports multiple file uploads per session
-- 📤 Exports results to Excel (CSV or Google Sheets-ready)
+Telegram bot for automated processing of scanned documents, photos and PDF files. The system extracts text with OCR, classifies documents with an AI model, parses key fields and returns a structured Excel report.
 
-## 🛠 Tech Stack
+## Business Problem
+
+Operational teams often receive documents as scans, photos or PDF files. Manual extraction of document numbers, dates, totals and other fields is slow, error-prone and difficult to scale.
+
+This project demonstrates an automation pipeline that converts unstructured documents into structured data through Telegram.
+
+## Key Features
+
+- Batch upload of PDF files and images through Telegram
+- OCR extraction from scanned files and photos
+- AI-based document classification
+- Field extraction: document ID, date, totals and other configurable fields
+- Excel export using Pandas / OpenPyXL
+- Support for multilingual OCR workflows
+- Telegram command flow for session-based processing
+- Server-ready architecture for VPS deployment
+
+## Tech Stack
+
 - Python 3.11+
-- aiogram (Telegram bot)
+- aiogram
 - Tesseract OCR
-- GPT (OpenAI API or DeepSeek)
-- Pandas + OpenPyXL
-- FastAPI / Flask (optional API backend)
+- OpenAI API / DeepSeek-compatible AI parser
+- Pandas
+- OpenPyXL
+- FastAPI-ready architecture
+- Linux VPS deployment
 
-## ✅ Features
-- Auto-classify document type
-- Multi-language OCR (English, Turkish, Russian)
-- Export to Excel
-- Stateless or session-based processing
-- Works with Telegram polling or webhook mode
+## Architecture
 
-## 📦 Example Use Cases
-- Logistics and shipping waybills
+```text
+Telegram User
+    ↓
+Telegram Bot / aiogram
+    ↓
+File Receiver
+    ↓
+OCR Processing Layer
+    ↓
+AI Classification & Field Extraction
+    ↓
+Validation / Normalization
+    ↓
+Excel Report Generator
+    ↓
+Telegram Response
+```
+
+## Example Use Cases
+
+- Logistics waybills and shipping documents
+- Fuel, vehicle and service reports
 - Utility bills and receipts
-- Contracts and reports
-- Field data digitization
+- Field reports from mobile teams
+- Back-office document digitization
 
-## 🚀 Demo
-Ask the bot to:
-1. Upload 1 or more scanned files
-2. Type `/finish` to receive structured results in Excel
-3. Optionally: deploy to your server with webhook support
+## Repository Structure
 
-## 📁 Repo Structure
-```
+```text
 ai_doc_bot/
-├── bot.py                  # Entry point
-├── handlers/               # Telegram logic
-├── prompts/                # GPT templates
-├── ocr_utils.py            # OCR logic
-├── gpt_parser.py           # AI parsing
-├── document_types.py       # Type → prompt map
-└── requirements.txt
+├── bot.py                  # Application entry point
+├── handlers/               # Telegram handlers and command flow
+├── services/               # OCR, parsing and report services
+├── prompts/                # AI prompt templates
+├── utils/                  # Shared helper functions
+├── exports/                # Generated Excel reports, ignored in git
+├── requirements.txt        # Python dependencies
+├── .env.example            # Environment variable template
+└── README.md
 ```
 
-## 🧑‍💻 Author
-Built by a Python developer specializing in automation, AI, and Telegram bot solutions.
+## Environment Variables
 
-Feel free to fork, clone, or contact me for freelance work.
+Create `.env` from `.env.example`:
+
+```env
+TELEGRAM_BOT_TOKEN=your_telegram_bot_token
+OPENAI_API_KEY=your_openai_api_key
+DEEPSEEK_API_KEY=your_deepseek_api_key
+OCR_LANGUAGE=eng+rus+tur
+```
+
+Never commit real API keys, tokens, customer files or production data.
+
+## Local Run
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python bot.py
+```
+
+## Production Notes
+
+The project is designed to be deployed on a Linux VPS with:
+
+- systemd service
+- isolated `.env` file
+- log rotation
+- private upload/export directories
+- optional webhook mode behind Nginx
+
+## Security and Privacy
+
+- No real customer documents should be stored in the public repository
+- Generated reports should be excluded from git
+- API credentials must be stored only in environment variables
+- Sample files should be anonymized before publishing
+
+## Roadmap
+
+- Add Dockerfile and docker-compose example
+- Add FastAPI webhook mode
+- Add structured validation layer for extracted fields
+- Add demo screenshots and sample anonymized Excel output
+- Add CI pipeline for linting and basic tests
+
+## Author
+
+Maksim Anisimov — Python automation, AI document processing and business workflow integration.
